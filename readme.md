@@ -90,10 +90,10 @@ V is the set of variables (non terminals) = { program, declaration, classDecl, f
 
 ## Terminals
 
-T is the set of terminals = { NUMBER, STRING, true, false, nil, IDENTIFIER, EOF, 'class', '}', '{', 'fun', '(', ')', 'var', ';', 'for', 'if', 'while', 'print', 'return', '.', '`', 'or', 'and', '!`', '`=', '>`', '<=', '<', '>', '-', '+', '/', '\*', '!', '-', ',' }
-where, NUMBER is a number (ex. 1, 5923, 42)
-       STRING is a collection of symbols enclosed in '"' (ex. "string", " ", "hi")
-       IDENTIFIER is non-reserved word (used for variable, function and class names)
+T is the set of terminals = { NUMBER, STRING, true, false, nil, IDENTIFIER, EOF, 'class', '}', '{', 'fun', '(', ')', 'var', ';', 'for', 'if', 'while', 'print', 'return', '.', '`', 'or', 'and', '!`', '`=', '>`', '<=', '<', '>', '-', '+', '/', '\*', '!', '-', ',' }\
+where, NUMBER is a number (ex. 1, 5923, 42)\
+       STRING is a collection of symbols enclosed in '"' (ex. "string", " ", "hi")\
+       IDENTIFIER is non-reserved word (used for variable, function and class names)\
        EOF is the end of file symbol
 
 
@@ -191,7 +191,7 @@ To build, run (from the project root):
 
 ## Run
 
-Run the jcot shell script after build to start a REPL version of the parser
+Run the jcot shell script after build to start a REPL version of the parser\
 or add a file's path as an argument to parse a full file of code
 
     # to run in REPL:
