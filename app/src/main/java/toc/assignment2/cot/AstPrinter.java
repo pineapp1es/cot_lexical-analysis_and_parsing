@@ -124,7 +124,18 @@ class AstPrinter implements Expr.Visitor<String>, Stmt.Visitor<String> {
 
     @Override
     public String visitAnonymousFunExpr(AnonymousFun expr) {
-        return parenthesize("fun", expr.params.toArray(new Expr[0]));
+        String prevIndentSpace = indentSpace;
+        indentSpace += oneIndent;
+        String ret = 
+            "(anony_fun (params";
+        for (Token param: expr.params) {
+            ret += " " + param.lexeme;
+        }
+        ret += ") " + new Stmt.Block(expr.body).accept(this);
+        indentSpace = prevIndentSpace;
+        ret += "\n" + indentSpace + ")";
+
+        return ret;
     }
 
     @Override
@@ -211,10 +222,7 @@ class AstPrinter implements Expr.Visitor<String>, Stmt.Visitor<String> {
         for (Token param: stmt.params) {
             ret += param.lexeme + " ";
         }
-        ret += ")";
-        for (Stmt bodystmt: stmt.body) {
-            ret += "\n" + indentSpace + bodystmt.accept(this);
-        }
+        ret += ") " + new Stmt.Block(stmt.body).accept(this);
 
         indentSpace = prevIndentSpace;
         ret += "\n" + indentSpace + ")";

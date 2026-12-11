@@ -1,4 +1,4 @@
-package com.craftinginterpreters.tool;
+package toc.assignment2.tool;
 
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -26,7 +26,7 @@ public class GenerateAst {
                                 "Logical : Expr left, Token operator, Expr right",
                                 "Call : Expr callee, Token paren, List<Expr> arguments",
                                 "Variable: Token name",
-                                "AnonymousFun: Token keyword, List<Token> params, List<Stmt> body",
+                                "AnonymousFun: Token keyword, List<Token> params, Stmt body",
                                 "Get: Expr object, Token name",
                                 "Set : Expr object, Token name, Expr value"
                                )
@@ -43,7 +43,7 @@ public class GenerateAst {
                                 "If: Expr condition, Stmt thenBranch, Stmt elseBranch",
                                 "While: Expr condition, Stmt body",
                                 "Break: Token keyword",
-                                "Function: Token name, List<Token> params, List<Stmt> body",
+                                "Function: Token name, List<Token> params, Stmt body",
                                 "Return : Token keyword, Expr value",
                                 "Class : Token name, List<Stmt.Function> methods"
                                )

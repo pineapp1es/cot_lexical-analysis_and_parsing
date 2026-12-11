@@ -1,0 +1,157 @@
+A lexical analyzer and parser for a custom language, named "cot" (reverse of "toc")
+
+* Example program for cot
+#+begin_src lox
+class Person {
+    canEat() {
+        if (timesToEat <= 0) isFull = true;
+        else isFull = false;
+        return isFull;
+    }
+}
+
+class Food {
+    make() {
+        print "preparing " + name;
+    }
+
+    eat() {
+        print "eating " + name;
+    }
+}
+
+fun countDown(start, end) {
+    if (end > start) {
+        var tmp = end;
+        end = start;
+        start = tmp;
+    }
+    for (var i = start; i >= end; i = i-1) {
+        print i;
+    }
+}
+
+var me = Person();
+me.isFull = false;
+me.timesToEat = 10;
+
+var bread = Food();
+bread.name = "baguette";
+
+print "Eating in..";
+countDown(3, 1);
+
+print "Eating now";
+
+while (me.timesToEat > 0) {
+    bread.eat();
+    me.timesToEat = me.timesToEat - 1;
+}
+
+if (!me.canEat())
+    print "Done eating, belly full";
+else {
+    print "Still hungry";
+}
+
+#+end_src
+* Grammar of cot
+It is a Context Free Grammar (CFG), 'G'
+where G = (V, T, P, S)
+** Variables (Non-Terminals)
+V is the set of variables (non terminals) = { program, declaration, classDecl, funDecl, function, parameters, varDecl, statement, exprStmt, forStmt, ifStmt, printStmt, returnStmt, whileStmt, block, expression, anonyfun, assignment, logic_or, logic_and, equality, comparison, term, factor, unary, call, arguments, primary }
+
+** Terminals
+T is the set of terminals = { NUMBER, STRING, true, false, nil, IDENTIFIER, EOF, 'class', '}', '{', 'fun', '(', ')', 'var', ';', 'for', 'if', 'while', 'print', 'return', '.', '=', 'or', 'and', '!=', '==', '>=', '<=', '<', '>', '-', '+', '/', '*', '!', '-', ',' }
+where, NUMBER is a number (ex. 1, 5923, 42)
+       STRING is a collection of symbols enclosed in '"' (ex. "string", " ", "hi")
+       IDENTIFIER is non-reserved word (used for variable, function and class names)
+       EOF is the end of file symbol
+
+** Productions
+P is the set of all productions
+
+production representation in BNF:
+#+begin_src
+
+  program      -> declaration* EOF ;
+
+  declaration  -> classDecl
+               | funDecl
+               | varDecl
+               | statement ;
+
+  classDecl    -> "class" IDENTIFIER "{" function* "}" ;
+
+  funDecl      -> "fun" function ;
+  function     -> IDENTIFIER "(" parameters? ")" block ;
+  parameters   -> IDENTIFIER ( "," IDENTIFIER )* ;
+
+  varDecl      -> "var" IDENTIFIER ( "=" expression )? ";" ;
+
+  statement    -> exprStmt
+               | forStmt
+               | ifStmt
+               | printStmt
+               | returnStmt
+               | whileStmt
+               | block ;
+
+  exprStmt     -> expression ";" ;
+  forStmt      -> "for" "(" ( varDecl | exprStmt | ";" ) ;
+  ifStmt       -> "if" "(" expression ")" statement ( "else" statement )? ;
+  printStmt    -> "print" expression ";" ;
+  returnStmt   -> "return" expression? ";" ;
+  whileStmt    -> "while" "(" expression ")" statement ;
+  block        -> "{" declaration* "}" ;
+
+
+  expression   -> anonyfun ;
+
+  anonyfun     -> "fun" "(" arguments? ")" block | assignment ;
+
+  assignment   -> ( call "." )? IDENTIFIER "=" assignment
+               | logic_or ;
+
+  logic_or     -> logic_and ( "or" logic_and )* ;
+
+  logic_and    -> equality ( "and" equality )* ;
+
+  equality     -> comparison ( ( "!=" | "==" ) comparison )* ;
+
+  comparison   -> term ( ( ">" | ">=" | "<" | "<=" ) term )* ;
+
+  term         -> factor ( ( "-" | "+" ) factor )* ;
+
+  factor       -> unary ( ( "/" | "*" ) unary )* ;
+
+  unary        -> ( "!" | "-" ) unary | call ;
+
+  call         -> primary ( "(" arguments? ")" | "." IDENTIFIER )* ;
+  arguments    -> expression ( "," expression )* ;
+
+  primary      -> NUMBER | STRING | "true" | "false" | "nil"
+               | "(" expression ")" | IDENTIFIER ;
+
+#+end_src
+
+** Start Symbol
+S is the start symbol, here S = program
+
+* Use the parser
+** Build
+To build, run (from the project root):
+#+begin_src shell
+  ./gradlew build
+#+end_src
+
+** Run
+Run the jcot shell script after build to start a REPL version of the parser
+or add a file's path as an argument to parse a full file of code
+#+begin_src shell
+  # to run in REPL:
+  ./jcot
+  # to parse a file:
+  ./jcot [filepath]
+#+end_src
+
