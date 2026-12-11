@@ -11,13 +11,22 @@ public class Cot {
     // private static final Interpreter interpreter = new Interpreter();
 
     private static boolean erroredOut = false;
+    private static boolean treeStyle = false;
 
     public static void main(String[] args) throws IOException {
-        if (args.length > 1) {
-            System.out.println("Usage: jcot [script]");
+        if (args.length > 2) {
+            System.out.println("Usage: jcot [--tree] [script]");
             System.exit(64);
-        } else if (args.length == 1) {
+        } else if (args.length == 1 && args[0].equals("--tree")) {
+            treeStyle = true;
+            runPrompt();
+        } else if (args.length == 1 && !args[0].equals("--tree")) {
             runFile(args[0]);
+        } else if (args.length == 2 &&
+                   ( args[0].equals("--tree") || args[1].equals("--tree") )) {
+            treeStyle = true;
+            if (args[0].equals("--tree")) runFile(args[1]);
+            else runFile(args[0]);
         } else {
             runPrompt();
         }
@@ -51,11 +60,11 @@ public class Cot {
         List<Stmt> statements = parser.parse();
         if (erroredOut) return;
 
-        AstPrinter printer = new AstPrinter();
+        Printer printer;
+        if (treeStyle) printer = new AstPrinterTreeStyle();
+        else printer = new AstPrinter();
 
-        for (Stmt stmt : statements) {
-            System.out.println(printer.print(stmt));
-        }
+        System.out.println(printer.print(statements));
     }
 
     static void error(int line, String message) {

@@ -2,6 +2,7 @@ var t = true;
 
 if (true) {
     print 1;
+    break;
 }
 else
     print 2;

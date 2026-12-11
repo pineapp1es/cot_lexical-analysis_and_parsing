@@ -22,17 +22,32 @@ import toc.assignment2.cot.Stmt.Return;
 import toc.assignment2.cot.Stmt.Var;
 import toc.assignment2.cot.Stmt.While;
 
-class AstPrinter implements Expr.Visitor<String>, Stmt.Visitor<String> {
+import java.util.List;
+
+class AstPrinter implements Expr.Visitor<String>, Stmt.Visitor<String>, Printer {
 
     private String indentSpace = "";
     private String oneIndent = "  ";
 
-    String print(Expr expr) {
+    @Override
+    public String print(Expr expr) {
         return expr.accept(this);
     }
 
-    String print(Stmt stmt) {
+    @Override
+    public String print(Stmt stmt) {
         return stmt.accept(this);
+    }
+
+    @Override
+    public String print(List<Stmt> stmts) {
+        StringBuilder builder = new StringBuilder();
+
+        for (Stmt stmt: stmts) {
+            builder.append(stmt.accept(this)).append("\n");
+        }
+
+        return builder.toString();
     }
 
     String parenthesize(String name, Expr ...exprs) {
@@ -83,19 +98,6 @@ class AstPrinter implements Expr.Visitor<String>, Stmt.Visitor<String> {
     public String visitUnaryExpr(Unary expr) {
         return parenthesize(expr.operator.lexeme, expr.right);
     }
-    // public static void main(String[] args) {
-    //     Expr expression = new Expr.Binary
-    //         (
-    //          new Expr.Unary(
-    //                         new Token(TokenType.MINUS, "-", null, 1),
-    //                         new Expr.Literal(123)
-    //                        ),
-    //          new Token(TokenType.STAR, "*", null, 1),
-    //          new Expr.Grouping(new Expr.Literal(45.67))
-    //         );
-
-    //     System.out.println(new AstPrinter().print(expression));
-    // }
 
     @Override
     public String visitVariableExpr(Variable expr) {
