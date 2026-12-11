@@ -1,0 +1,21 @@
+{
+    var a;
+    var b;
+    print "block1";
+
+    {
+        var c;
+        var d;
+        print "block2";
+
+        {
+            var e;
+            print "block3";
+        }
+    }
+
+    {
+        var f;
+        print "block4";
+    }
+}

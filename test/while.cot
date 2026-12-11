@@ -1,0 +1,17 @@
+var a = true;
+var b = false;
+
+while (a) {
+    print "forever loop";
+    print "wooaoaowoow";
+    print "but break here";
+    break;
+}
+
+while (b) 
+    print "never enter here";
+
+for (var c = 1; c < 10; c = c+1) {
+    print "inside a for loop (which is actually just a while loop)";
+    print c;
+}

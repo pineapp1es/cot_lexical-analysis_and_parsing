@@ -1,0 +1,53 @@
+class Person {
+    canEat() {
+        if (timesToEat <= 0) isFull = true;
+        else isFull = false;
+        return isFull;
+    }
+}
+
+class Food {
+    make() {
+        print "preparing " + name;
+    }
+
+    eat() {
+        print "eating " + name;
+    }
+}
+
+fun countDown(start, end) {
+    if (end > start) {
+        var tmp = end;
+        end = start;
+        start = tmp;
+    }
+    for (var i = start; i >= end; i = i-1) {
+        print i;
+    }
+}
+
+var me = Person();
+me.isFull = false;
+me.timesToEat = 10;
+
+var bread = Food();
+bread.name = "baguette";
+
+print "Eating in..";
+countDown(3, 1);
+
+print "Eating now";
+
+while (me.timesToEat > 0) {
+    bread.eat();
+    me.timesToEat = me.timesToEat - 1;
+}
+
+if (!me.canEat())
+    print "Done eating, belly full";
+else {
+    print "Still hungry";
+}
+
+

@@ -1,0 +1,15 @@
+class bread {
+    eat() {
+        print "nom nom";
+    }
+
+    make() {
+        print "baking";
+    }
+}
+
+var baguette = bread();
+baguette.make();
+baguette.eat();
+
+baguette.price = 10;
